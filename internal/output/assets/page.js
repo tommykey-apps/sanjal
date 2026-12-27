@@ -6,7 +6,7 @@
   function cssVar(name) {
     var el = document.createElement("span");
     el.style.color = "var(" + name + ")";
-    document.body.append(el);
+    graph.append(el);
     var v = getComputedStyle(el).color;
     el.remove();
     return v;

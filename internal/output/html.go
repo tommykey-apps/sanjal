@@ -96,6 +96,14 @@ func countDevices(ns []neigh.Neigh) int {
 // tokens.css (トークン) + dark.css (暗色の上書き) + 書体 + page.css (この画面) の順に連結する
 func styles() (string, error) {
 	var b strings.Builder
+	// 単体で配布する HTML にも lav-css と元のトークンの利用許諾を残す。
+	for _, name := range []string{"LICENSE-lav-css", "THIRD_PARTY_LICENSES.md"} {
+		license, err := assets.ReadFile("assets/" + name)
+		if err != nil {
+			return "", err
+		}
+		fmt.Fprintf(&b, "/*! lav-css: %s\n%s*/\n", name, license)
+	}
 	for _, name := range []string{"tokens.css", "dark.css"} {
 		c, err := assets.ReadFile("assets/" + name)
 		if err != nil {

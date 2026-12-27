@@ -79,7 +79,7 @@ sanjal --html            # mermaid.js を埋め込んだ 1 枚の HTML を標準
 ## HTML の画面
 
 - 1 枚の HTML に mermaid.js、デザイントークン、書体を埋め込む。ネットに繋がらなくても開ける。大きさは約 6.4MB
-- 見た目はデジタル庁デザインシステムのトークンだけで組む。`tokens.css`、書体、暗色の上書きは ahab から複製する
+- [lav-dd/lav-css](https://github.com/lav-dd/lav-css) の `src/tokens.css` をライセンスとともに HTML に埋め込む。ページには `--lav-color-*`、図には Mermaid に渡せる具体的な色を使い、暗色は `dark.css` で調整する
 - 明暗は OS の設定に従い、切り替わったら描き直す
 - 状態: 描画中、失敗 (理由と mermaid.live への案内)、0 件 (`ip -br addr` の案内)、権限なし (IPsec とファイアウォールの注意。nft が無いときも注意を出す)
 - 図は原寸で置き、狭い画面では図の枠の中だけ横にスクロールする
