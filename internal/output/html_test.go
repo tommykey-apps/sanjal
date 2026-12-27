@@ -48,7 +48,10 @@ func TestHTML(t *testing.T) {
 		"sudo sanjal --html",
 		"図を描画中",
 		"font/woff2;base64,",
-		"--color-key-50",
+		"--lav-color-bg:",
+		"--color-key-50: #30244f", // 暗色の図で明るい文字が読める背景
+		"Copyright (c) 2026 tommykey0925",
+		"Copyright (c) 2023 デジタル庁",
 	} {
 		if !strings.Contains(s, want) {
 			t.Errorf("%q が無い", want)

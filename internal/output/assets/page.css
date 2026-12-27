@@ -1,18 +1,14 @@
-/* 色・書体・角丸はデジタル庁デザインシステムのトークンだけを使う。余白は ahab と同じく rem 換算 */
+/* 色・書体・角丸はlav-css のトークンを使う。余白は ahab と同じく rem 換算 */
 html {
-  color-scheme: light;
+  background-color: var(--lav-color-bg);
   font-family: var(--font-family-sans);
   font-size: var(--font-size-16);
   line-height: var(--line-height-150);
 }
-:root[data-theme="dark"] { color-scheme: dark; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { color-scheme: dark; }
-}
 body {
   margin: 0;
-  background: var(--color-neutral-white);
-  color: var(--color-neutral-solid-gray-900);
+  background: var(--lav-color-bg);
+  color: var(--lav-color-text);
 }
 .page {
   max-width: calc(1280 / 16 * 1rem);
@@ -27,7 +23,7 @@ body {
 }
 .page__meta {
   margin: calc(4 / 16 * 1rem) 0 0;
-  color: var(--color-neutral-solid-gray-600);
+  color: var(--lav-color-text-muted);
   font-size: var(--font-size-14);
 }
 .notice {
@@ -45,33 +41,33 @@ body {
   margin: calc(24 / 16 * 1rem) 0 0;
   padding: 0;
   list-style: none;
-  color: var(--color-neutral-solid-gray-600);
+  color: var(--lav-color-text-muted);
   font-size: var(--font-size-14);
 }
 .legend li { display: inline-flex; align-items: center; gap: calc(6 / 16 * 1rem); }
 .legend svg { width: calc(40 / 16 * 1rem); height: calc(20 / 16 * 1rem); flex: none; overflow: visible; }
-.legend__node { fill: var(--color-key-50); stroke: var(--color-key-900); stroke-width: 1.5; }
-.legend__zone { fill: var(--color-neutral-solid-gray-50); stroke: var(--color-neutral-solid-gray-420); stroke-width: 1; }
-.legend__edge { fill: none; stroke: var(--color-neutral-solid-gray-600); stroke-width: 1.5; }
-.legend__arrow { fill: var(--color-neutral-solid-gray-600); }
-.legend__label { fill: var(--color-neutral-solid-gray-900); font-family: var(--font-family-mono); font-size: 8px; }
+.legend__node { fill: var(--color-key-50); stroke: var(--lav-color-link); stroke-width: 1.5; }
+.legend__zone { fill: var(--lav-color-bg-tint); stroke: var(--color-neutral-solid-gray-420); stroke-width: 1; }
+.legend__edge { fill: none; stroke: var(--lav-color-text-muted); stroke-width: 1.5; }
+.legend__arrow { fill: var(--lav-color-text-muted); }
+.legend__label { fill: var(--lav-color-text); font-family: var(--font-family-mono); font-size: 8px; }
 .graph {
   margin: calc(16 / 16 * 1rem) 0 0;
   padding: calc(16 / 16 * 1rem) 0;
-  border-top: 1px solid var(--color-neutral-solid-gray-100);
+  border-top: 1px solid var(--lav-color-border);
   overflow: auto;
 }
 .graph svg { height: auto; }
-.state { margin: 0; color: var(--color-neutral-solid-gray-600); }
-.state--error { color: var(--color-semantic-error-1); }
+.state { margin: 0; color: var(--lav-color-text-muted); }
+.state--error { color: var(--lav-color-error); }
 .source { margin: calc(24 / 16 * 1rem) 0 0; font-size: var(--font-size-14); }
-.source summary { cursor: pointer; color: var(--color-neutral-solid-gray-600); }
+.source summary { cursor: pointer; color: var(--lav-color-text-muted); }
 .source summary:focus-visible { outline: 2px solid var(--color-key-600); outline-offset: 2px; border-radius: var(--border-radius-4); }
 .source pre {
   margin: calc(8 / 16 * 1rem) 0 0;
   padding: calc(12 / 16 * 1rem);
   overflow: auto;
-  background: var(--color-neutral-solid-gray-50);
+  background: var(--lav-color-bg-tint);
   border-radius: var(--border-radius-8);
   font-family: var(--font-family-mono);
   line-height: var(--line-height-150);
